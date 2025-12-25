@@ -1,0 +1,195 @@
+BASH SCRIPTING – IMPORTANT COMMANDS & CONCEPTS
+==============================================
+
+BASIC FILE & DIRECTORY COMMANDS
+-------------------------------
+ls                  → List files
+ls -l               → Detailed list
+ls -a               → Show hidden files
+pwd                 → Present working directory
+cd <dir>            → Change directory
+mkdir <dir>         → Create directory
+rmdir <dir>         → Delete empty directory
+rm <file>           → Remove file
+rm -r <dir>         → Remove directory recursively
+cp <src> <dest>     → Copy file
+mv <src> <dest>     → Move/Rename file
+touch <file>        → Create empty file
+
+
+FILE VIEWING & TEXT PROCESSING
+------------------------------
+cat <file>          → Print file content
+less <file>         → View file page by page
+head <file>         → First 10 lines
+tail <file>         → Last 10 lines
+tail -f <file>      → Live log monitoring
+wc <file>           → Word/line/byte count
+wc -l <file>        → Line count
+sort <file>         → Sort lines
+uniq <file>         → Remove duplicates
+cut -d: -f1         → Extract columns
+tr a-z A-Z          → Convert lowercase to uppercase
+
+
+SEARCHING & FILTERING
+---------------------
+grep "text" file            → Search text
+grep -i "text" file         → Ignore case
+grep -v "text" file         → Exclude matches
+grep -c "text" file         → Count matches
+grep -r "text" dir          → Recursive search
+find . -name "*.log"        → Find files by name
+find . -size +10M           → Find large files
+
+
+PERMISSIONS & OWNERSHIP
+-----------------------
+chmod +x file        → Add execute permission
+chmod 755 file       → Set permission
+chown user file      → Change owner
+chgrp group file     → Change group
+
+
+VARIABLES & INPUT
+-----------------
+var=value            → Variable assignment
+echo $var            → Print variable
+read var             → Read user input
+readonly var         → Make variable read-only
+unset var            → Remove variable
+
+
+ARRAYS
+------
+arr=(a b c)
+${arr[0]}            → First element
+${arr[@]}            → All elements
+${#arr[@]}           → Array length
+
+
+COMMAND SUBSTITUTION
+-------------------
+result=$(command)
+date_now=$(date)
+
+
+CONDITIONAL STATEMENTS
+----------------------
+
+IF STATEMENT
+------------
+if [ condition ]; then
+    commands
+fi
+
+IF ELSE
+-------
+if [ condition ]; then
+    commands
+else
+    commands
+fi
+
+IF ELSE IF (ELIF)
+----------------
+if [ condition ]; then
+    commands
+elif [ condition ]; then
+    commands
+else
+    commands
+fi
+
+
+COMMON TEST CONDITIONS
+----------------------
+-eq   → Equal to
+-ne   → Not equal to
+-gt   → Greater than
+-lt   → Less than
+-ge   → Greater or equal
+-le   → Less or equal
+
+-f file      → File exists
+-d dir       → Directory exists
+-r file      → Read permission
+-w file      → Write permission
+-x file      → Execute permission
+-z "$var"    → String empty
+-n "$var"    → String not empty
+
+==    → String comparison
+!=    → String not equal
+
+
+LOOPS
+-----
+
+FOR LOOP
+--------
+for i in 1 2 3; do
+    echo $i
+done
+
+FOR LOOP (FILES)
+----------------
+for file in *.log; do
+    echo $file
+done
+
+WHILE LOOP
+----------
+while [ condition ]; do
+    commands
+done
+
+UNTIL LOOP
+----------
+until [ condition ]; do
+    commands
+done
+
+BREAK & CONTINUE
+----------------
+break       → Exit loop
+continue    → Skip current iteration
+
+
+CASE STATEMENT
+--------------
+case $var in
+    value1) command ;;
+    value2) command ;;
+    *) default ;;
+esac
+
+
+FUNCTIONS
+---------
+my_function() {
+    echo "Hello"
+}
+
+my_function   → Call function
+
+
+SCRIPT EXIT & ERROR HANDLING
+----------------------------
+exit 0        → Successful exit
+exit 1        → Failure
+$?            → Last command exit status
+
+
+
+REDIRECTION & PIPES
+-------------------
+command > file      → Output to file
+command >> file     → Append output
+command < file      → Input from file
+
+
+SHEBANG
+-------
+#!/bin/bash     → Bash shell
+#!/bin/sh       → POSIX shell
